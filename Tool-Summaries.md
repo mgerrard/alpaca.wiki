@@ -12,7 +12,19 @@ competition contributions published in TACAS.
 ### Symbiotic
 (TODO)
 ### ESBMC
-(TODO)
+
+ESBMC stands for Efficient SMT-Based Bounded Model Checker
+
+ESBMC builds of CBMC which is a bounded model checker for C programs. CBMC checks that a property holds by unrolling loops
+up to a certain k times. ESBMC uses CBMC to convert programs into verifiable conditions (VCs) that SMT solvers can solve.
+After building a set of constraints C on a system and a set of properties P that must hold, the SMT checks whether any p in
+P can be violated under C.
+
+ESBMC takes the VCs that CBMC produces and converts them using certain background theories that can assist the SMT solvers in their 
+process of evaluating the VCs. ESBMC using k-induction to prove correctness. K-induction follows the principles of induction except
+instead of taking a single induction step, you take k steps. The idea is it may be easier to prove a properties after k steps instead
+of 1. [Here](https://www.ccs.neu.edu/home/wahl/Publications/k-induction.pdf) is a small resource that explains the concept in one page 
+
 ### PeSCo
 
 PeSCo stands for Predicting Sequential Combination of Verifiers.
