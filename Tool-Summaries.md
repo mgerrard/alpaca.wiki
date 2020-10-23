@@ -63,7 +63,7 @@ PeSCo defaults back to the CQA-Seq fixed configuration.
 (TODO)
 ### UltimateTaipan
 (TODO)
-### Pinaka
+### Pinaka - Claimed by Will
 (TODO)
 ### SeaHorn
 (TODO)
