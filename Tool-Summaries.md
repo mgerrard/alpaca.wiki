@@ -23,7 +23,7 @@ P can be violated under C.
 ESBMC takes the VCs that CBMC produces and converts them using certain background theories that can assist the SMT solvers in their 
 process of evaluating the VCs. ESBMC using k-induction to prove correctness. K-induction follows the principles of induction except
 instead of taking a single induction step, you take k steps. The idea is it may be easier to prove a properties after k steps instead
-of 1. [Here](https://www.ccs.neu.edu/home/wahl/Publications/k-induction.pdf) is a small resource that explains the concept in one page 
+of 1. [Here](https://www.ccs.neu.edu/home/wahl/Publications/k-induction.pdf) is a small resource that explains the concept in one page. 
 
 ### PeSCo
 
