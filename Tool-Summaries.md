@@ -55,7 +55,7 @@ PeSCo defaults back to the CQA-Seq fixed configuration.
 
 ### VeriAbs
 (TODO)
-### 2LS - Claimed by Mitch
+### 2LS
 
 2LS is apparently pronounced "tools," and is a single tool.
 
