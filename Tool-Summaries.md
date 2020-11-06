@@ -84,7 +84,18 @@ are obtained by combining invariant generation with k-induction.
 ### UltimateTaipan
 (TODO)
 ### Pinaka - Claimed by Will
-(TODO)
+Pinaka is a single path symbolic execution tool that uses incremental solving. Incremental solving allows SMT solvers to reuse solutions to
+save on computation. For example, let A, B, and C be predicates that need to be solved. Now, let's say you need to solve A, A^B and A^B^C. If an assignment doesn't work for A, it won't work for A^B or A^B^C. The same is true for A^B with A^B^C. So, SMT solvers can maintain their internal state between solves to cut down on computations. Now, if you want to instead solve A^B and A^C this is a little different. They use the idea of assume statements denoted as [d] where d is some conditional. So, they feed the following to the SMT solver. A^(d_1->B)^[d_1].
+This is equivalent to A^B. Next, they give A^(d_1->B)^(d_2->C)^[!d_1, d2]. They can reuse the statement from before, but the assumption now invalidates B.
+
+Because Pinaka is a single path symbolic execution tool, it only looks for violations one symbolic path at a time. If we have a program like such:\
+...\
+if(c1){...}\
+else{...}\
+assert(c2)
+
+Let P be the path the program takes before it reaches the if/else, I be the path through the if statement, and E be the path through the else. Pinaka can first look at the path to the assert that goes through the if statement. It can then solve P^c1^c2. Now, when it looks down the else path, it must solve P^!c1^c2. Here it can reuse the state of P^c1^c2 using this assumption nullification idea, saving some computation. They also check for path infesability to prune the amount of paths they look at.
+
 ### SeaHorn - Claimed by Mitch
 (TODO)
 
