@@ -85,6 +85,6 @@ are obtained by combining invariant generation with k-induction.
 (TODO)
 ### Pinaka - Claimed by Will
 (TODO)
-### SeaHorn
+### SeaHorn - Claimed by Mitch
 (TODO)
 
