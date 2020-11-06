@@ -56,7 +56,27 @@ PeSCo defaults back to the CQA-Seq fixed configuration.
 ### VeriAbs
 (TODO)
 ### 2LS - Claimed by Mitch
-(TODO)
+
+2LS is apparently pronounced "tools," and is a single tool.
+
+The core of 2LS is an algorithm that combines invariant generation,
+incremental bounded model checking, and incremental k-induction
+(see [this paper](http://www.kroening.com/papers/sas2015-induction.pdf) 
+for details). A C program is converted into a GOTO program (where
+control flow statments are translated to guarded goto statements) in 
+[SSA form](https://en.wikipedia.org/wiki/Static_single_assignment_form),
+and any variables modified in a loop are made nondeterministic at the
+loop head -- this overapproximation is refined if needed by computing
+invariants.
+
+The SSA equations are translated into CNF formulae, and
+[template-based synthesis](http://www.cs.tufts.edu/~jfoster/papers/sttt-synthesis.pdf)
+is used to generate invariants. Template-based synthesis is used to
+reduce verifying a second-order logical formula (which SAT solvers
+can't deal with) to a first-order one. Error paths are obtained through
+loop unwinding, i.e., bounded model checking; and unreachability proofs
+are obtained by combining invariant generation with k-induction.
+
 ### CBMC
 (TODO)
 ### UltimateKojak
