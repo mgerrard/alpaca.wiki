@@ -83,8 +83,8 @@ are obtained by combining invariant generation with k-induction.
 (TODO)
 ### UltimateTaipan
 (TODO)
-### Pinaka - Claimed by Will
-Pinaka is a single path symbolic execution tool that uses incremental solving. Incremental solving allows SMT solvers to reuse solutions to
+### Pinaka
+The origin of the name Pinaka elludes me. Pinaka is a single path symbolic execution tool that uses incremental solving. Incremental solving allows SMT solvers to reuse solutions to
 save on computation. For example, let A, B, and C be predicates that need to be solved. Now, let's say you need to solve A, A^B and A^B^C. If an assignment doesn't work for A, it won't work for A^B or A^B^C. The same is true for A^B with A^B^C. So, SMT solvers can maintain their internal state between solves to cut down on computations. Now, if you want to instead solve A^B and A^C this is a little different. They use the idea of assume statements denoted as [d] where d is some conditional. So, they feed the following to the SMT solver. A^(d_1->B)^[d_1].
 This is equivalent to A^B. Next, they give A^(d_1->B)^(d_2->C)^[!d_1, d2]. They can reuse the statement from before, but the assumption now invalidates B.
 
