@@ -98,6 +98,11 @@ assert(c2)
 
 Let P be the path the program takes before it reaches the if/else, I be the path through the if statement, and E be the path through the else. Pinaka can first look at the path to the assert that goes through the if statement. It can then solve P^c1^c2. Now, when it looks down the else path, it must solve P^!c1^c2. Here it can reuse the state of P^c1^c2 using this assumption nullification idea, saving some computation. They also check for path infesability to prune the amount of paths they look at.
 
-### SeaHorn - Claimed by Mitch
-(TODO)
+### SeaHorn
+
+The name SeaHorn comes from the fact that its verification conditions are encoded as Constrained Horn Clauses; the "Sea" may stand for the "C" in Constrained or the "C" language.
+
+SeaHorn is made up of a front-,middle-, and back-end. The front-end translates a C program (or other language for which there is an LLVM front-end) into LLVM bitcode. The middle-end emits verification conditions encoded as Constrained Horn Clauses. A [Horn clause](https://en.wikipedia.org/wiki/Horn_clause) is just a way to say "assume that, if *p* and *q* and ... and *t* all hold, then *u* also holds"; this encoding is natural for describing program semantics, and can be handed off to many automated solvers. 
+
+The back-end employs several SMT-based model checking engines based on [PDR/IC3](https://theory.stanford.edu/~arbrad/papers/Understanding_IC3.pdf), along with [abstract interpretation](https://www.di.ens.fr/~cousot/AI/IntroAbsInt.html) (via IKOS) to supply program invariants. The inferred invariants can help the model checker to prove safety. SeaHorn can be configured to reason about small-step semantics or a large-block encoding, and its abstract domains can also be configured.
 
