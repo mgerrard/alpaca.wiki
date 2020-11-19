@@ -5,7 +5,7 @@ until all TODOs are resolved.
 A good place to start is looking at their SV-COMP
 competition contributions published in TACAS.
 
-### CPAchecker - Claimed by Will
+### CPAchecker
 CPAchecker stands for Configurable Program Analysis Checker. 
 
 It is an implementation of CPA framework. The CPA framework combines model checking with abstract interpreters. As such, they use concepts
