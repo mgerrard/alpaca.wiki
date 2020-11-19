@@ -6,7 +6,14 @@ A good place to start is looking at their SV-COMP
 competition contributions published in TACAS.
 
 ### CPAchecker - Claimed by Will
-(TODO)
+CPAchecker stands for Configurable Program Analysis Checker. 
+
+It is an implementation of CPA framework. The CPA framework combines model checking with abstract interpreters. As such, they use concepts
+from both to analyze programs. CPA tools can use different "configurable program analysis" frameworks and are combined into a "composite program analysis". The composite analysis defines the transfer function, merge step, and stop step for the configurable analysis.
+
+CPAChecker specifically uses abstract interpretation with the octagon domain, a model checker, CBMC in the inital paper, and an SMT solver
+to perform reachability analysis. The CPA tools they use in CPACHecker are OctagonCPA (for octagon domains), ExplicitCPA, and PredicateCPA.
+
 ### UltimateAutomizer
 (TODO)
 ### Symbiotic
